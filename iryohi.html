@@ -314,6 +314,7 @@
     var inc=v('inc'),paid=v('paid'),dec=v('dec'),ins=v('ins'),rs=document.getElementById('rate').value;
     var out=document.getElementById('result');
     if(!inc||(!paid&&!dec)){out.innerHTML='<p class="note">数字を入れると、ここに結果が出るよ。</p>';return;}
+    if(inc>=100000000||paid>=100000000||dec>=100000000||ins>=100000000){out.innerHTML='<div class="msg info">数字は<b>「万円」</b>で入れてね。<br>たとえば年収400万円なら「400」、医療費12万円なら「12」だよ。</div>';return;}
     var A=calcCase(inc,Math.max(0,paid+dec-ins),rs);   // 年内に払う
     var B=calcCase(inc,Math.max(0,paid-ins),rs);       // 年明けに払う
     var nextLine=Math.min(100000,A.g*0.05);
