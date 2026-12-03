@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>医療費控除かんたんガイド 2026年分｜なこのお得ノート</title>
+<meta name="description" content="12月の病院代は年内に払う？年明け？医療費控除は払った日で決まるよ。戻る目安の計算とチェックリスト付き。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#efe6c9; --surface:#fbf8ee; --ink:#26312a; --ink-soft:#5c6459;
+    --line:#d8cba0; --green:#2f5d46; --green-soft:#e3ecdf; --accent:#b23c30;
+    --accent-soft:#f6e3df; --gold:#a4802c; --gold-soft:#f4ead0;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+    font-size:16px;line-height:1.8;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+  header{padding:28px 0 8px}
+  .badge{display:inline-block;background:var(--green);color:#fff;font-size:12px;font-weight:700;
+    padding:3px 10px;border-radius:4px;letter-spacing:.04em}
+  h1{font-family:"Shippori Mincho",serif;font-size:27px;line-height:1.45;margin:12px 0 8px;font-weight:800}
+  h1 .mark{background:linear-gradient(transparent 62%,#f2cf7a 62%)}
+  .lead{font-size:14.5px;color:var(--ink-soft);margin:0 0 14px}
+  .by{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-soft);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:18px}
+  .by b{color:var(--ink)} .by a{margin-left:auto;color:var(--green);font-weight:700;text-decoration:none}
+  .panel{display:none} .panel.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:0 0 16px}
+  .card h2{font-size:18px;line-height:1.5;margin:0 0 10px;display:flex;gap:10px;align-items:flex-start}
+  .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;
+    font-size:14px;display:grid;place-items:center;margin-top:1px}
+  .card p{margin:0 0 10px} .card p:last-child{margin-bottom:0}
+  .big{font-size:19px;font-weight:900}
+  .ng{color:var(--ink-soft);text-decoration:line-through}
+  .em{color:var(--accent);font-weight:900}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .vs div{border-radius:10px;padding:10px;text-align:center;font-size:13.5px;line-height:1.6}
+  .vs .good{background:var(--green-soft);border:2px solid var(--green)}
+  .vs .bad{background:#f1eee4;border:1px solid var(--line)}
+  .vs strong{display:block;font-size:22px;margin-top:4px}
+  .vs .good strong{color:var(--green)}
+  .note{font-size:12.5px;color:var(--ink-soft)}
+  .todo{background:var(--green-soft);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:10px}
+  .todo b{color:var(--green)}
+  .warn{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-top:10px;font-size:14.5px}
+  .warn b{color:var(--accent)}
+  .tip{background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:14.5px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  th{font-weight:700;color:var(--ink-soft);font-size:12.5px}
+  td.r{text-align:right;white-space:nowrap;font-weight:700}
+  /* 計算 */
+  label.f{display:block;font-weight:700;font-size:14.5px;margin:14px 0 4px}
+  label.f small{display:block;font-weight:400;color:var(--ink-soft);font-size:12.5px;line-height:1.5}
+  .in{display:flex;align-items:center;gap:6px}
+  .in input,.in select{flex:1;font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+  .in input:focus,.in select:focus{outline:none;border-color:var(--green)}
+  .in span{font-weight:700}
+  .result{margin-top:18px;border-top:2px dashed var(--line);padding-top:16px}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14.5px;border-bottom:1px solid #ece4cb}
+  .row b{white-space:nowrap}
+  .hero{background:var(--green);color:#fff;border-radius:12px;padding:14px;text-align:center;margin:12px 0}
+  .hero .t{font-size:13px;opacity:.9} .hero .v{font-size:30px;font-weight:900;line-height:1.3}
+  .hero .s{font-size:13px}
+  .msg{border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:10px}
+  .msg.ok{background:var(--green-soft)} .msg.ng{background:var(--accent-soft)} .msg.info{background:var(--gold-soft)}
+  /* チェック */
+  .progress{font-size:13px;color:var(--ink-soft);margin:0 0 6px}
+  .bar{height:8px;background:#e5dcc0;border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+  .chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #ece4cb;cursor:pointer}
+  .chk:last-child{border-bottom:0}
+  .chk input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--line);
+    border-radius:6px;background:#fff;margin:2px 0 0;display:grid;place-items:center;cursor:pointer}
+  .chk input:checked{background:var(--green);border-color:var(--green)}
+  .chk input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .chk .t{font-size:15px;line-height:1.6}
+  .chk .t small{display:block;color:var(--ink-soft);font-size:12.5px}
+  .chk input:checked + .t{color:var(--ink-soft)}
+  .reset{font:inherit;font-size:13px;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:var(--ink-soft)}
+  .next{display:block;width:100%;font:inherit;font-weight:700;font-size:15px;background:var(--surface);
+    border:1.5px solid var(--green);color:var(--green);border-radius:12px;padding:12px;margin:4px 0 20px;cursor:pointer}
+  /* フッター */
+  footer{font-size:12.5px;color:var(--ink-soft);line-height:1.7;padding:8px 0 24px}
+  footer a{color:var(--green)}
+  .back-top{display:inline-flex;align-items:center;gap:4px;margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--green);text-decoration:none}
+  .back{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:14px;border-radius:12px;
+    background:var(--green);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+  .follow{display:block;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:14px;margin:0 0 18px;color:var(--ink);text-decoration:none;font-size:14px}
+  .follow b{color:var(--green)}
+  /* 下タブ */
+  nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:10;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  nav .in2{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  nav button{font:inherit;border:0;background:none;border-radius:10px;padding:6px 0;color:var(--ink-soft);
+    font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.3}
+  nav button .ic{display:block;font-size:20px;margin-bottom:2px}
+  nav button.on{background:var(--green);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back-top" data-goatcounter-click="医療費控除ガイド：お得ノートへ（上）" data-goatcounter-title="医療費控除ガイド：お得ノートへ（上）" href="https://nako-otoku-note.github.io/">‹ お得ノートにもどる</a><br>
+    <span class="badge">2026年分・12月時点</span>
+    <h1>12月の病院代、<br><span class="mark">年内に払う？年明け？</span><br>医療費控除かんたんガイド</h1>
+    <p class="lead">医療費控除は、払った日で今年の分か来年の分かが決まるよ。払う前に、ここで目安を見ておいてね。</p>
+    <div class="by">作成 <b>なこ</b><a href="https://www.instagram.com/nako_moneylife50/" target="_blank" rel="noopener">Instagram ›</a></div>
+  </header>
+
+  <!-- ① ポイント -->
+  <section class="panel on" id="p-point">
+    <div class="card">
+      <h2><span class="num">1</span>病院に行った日じゃなくて、払った日で決まる</h2>
+      <p>医療費控除の対象は、<b>1月1日〜12月31日に払った医療費</b>だよ。</p>
+      <p><span class="ng">病院に行った日</span>　→　<span class="em">お会計をした日</span></p>
+      <p>12月に治療しても、払うのが1月なら<b>来年の分</b>になっちゃう。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>年内と年明けで、約1万円の差</h2>
+      <p>たとえば今年もう12万円払っている家で、12月に歯の治療代が5万円かかったとき👇</p>
+      <div class="vs">
+        <div class="good">年内に払う<br>今年 17万円<strong>約1万4千円</strong>お得</div>
+        <div class="bad">年明けに払う<br>今年 12万円<strong>約4千円</strong>に減っちゃう</div>
+      </div>
+      <p>来年に回しても、<b>来年も10万円をこえないと0円</b>。その差、約1万円だよ。</p>
+      <p class="note">※所得税10%・住民税10%で試算した目安です。お得額は、所得税の還付と翌年の住民税が安くなる分の合計です。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span>年明けに払うほうがいい人もいる</h2>
+      <p>今年10万円に届かなくて、<b>来年に大きな治療や入院の予定がある人</b>は、来年の分にまとめたほうがお得なこともあるよ。</p>
+      <div class="todo"><b>目安：</b>今年10万円をこえそうなら、12月31日までに払っておこう。</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4</span>ここは要注意</h2>
+      <div class="warn"><b>⚠ 親の介護サービス費</b><br>12月分が1月の口座引き落としなら、来年の分になるよ。領収書の日付で、いつ払った分か見ておいてね。</div>
+      <div class="warn"><b>⚠ 扶養内パートの人</b><br>所得税がかかっていなければ所得税は戻らないの（住民税が少し安くなることはあるよ）。家計が同じ家族の分は、払った人がまとめて申告できるよ。<b>所得の多い人（夫など）が払ってまとめる</b>とお得になりやすいの。<br>ただし夫の所得が200万円以上なら、基準は「10万円」のまま。「所得の5%」が使えるのは、申告する人の所得が200万円未満のときだけだよ。</div>
+    </div>
+
+    <button class="next" data-go="calc">🧮 わが家の目安を計算する ›</button>
+  </section>
+
+  <!-- ② 計算 -->
+  <section class="panel" id="p-calc">
+    <div class="card">
+      <h2><span class="num">🧮</span>戻る目安を計算</h2>
+      <p class="note">入れた数字はこの画面の中だけで計算して、どこにも送らないよ。</p>
+
+      <label class="f" for="inc">申告する人の年収（給与）
+        <small>税金が引かれる前の金額。源泉徴収票の「支払金額」。夫が申告するなら夫の年収を入れてね</small></label>
+      <div class="in"><input id="inc" type="number" inputmode="numeric" min="0" placeholder="400"><span>万円</span></div>
+
+      <label class="f" for="paid">今年もう払った医療費
+        <small>家計が同じ家族の分も合計してOK</small></label>
+      <div class="in"><input id="paid" type="number" inputmode="numeric" min="0" placeholder="12"><span>万円</span></div>
+
+      <label class="f" for="dec">12月中に払う予定の医療費
+        <small>年をまたぐ歯の治療代、入院費の精算など</small></label>
+      <div class="in"><input id="dec" type="number" inputmode="numeric" min="0" placeholder="5"><span>万円</span></div>
+
+      <label class="f" for="ins">保険などで戻った・戻る分
+        <small>入院給付金・高額療養費など。なければ0</small></label>
+      <div class="in"><input id="ins" type="number" inputmode="numeric" min="0" placeholder="0"><span>万円</span></div>
+
+      <label class="f" for="rate">所得税率
+        <small>わからなければ「自動」でOK。源泉徴収票がある人は手動で選んでもいいよ</small></label>
+      <div class="in"><select id="rate">
+        <option value="auto">自動（年収から目安を出す）</option>
+        <option value="0.05">5%</option><option value="0.10">10%</option>
+        <option value="0.20">20%</option><option value="0.23">23%</option>
+        <option value="0.33">33%</option>
+      </select></div>
+
+      <div class="result" id="result">
+        <p class="note">数字を入れると、ここに結果が出るよ。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="note" style="margin:0">
+        ※この計算は目安です。給与だけの収入で、社会保険料を年収の約15%、2026年分の給与所得控除・基礎控除で所得税率を推定しています（復興特別所得税を含む）。住民税は一律10%、調整控除は入れていません。<br>
+        ※保険などで戻る分は、本当はその治療ごとに差し引きます。給与以外の収入がある人、ほかの控除が多い人は実際の金額とズレるよ。<br>
+        ※扶養内で社会保険料を払っていない人は、住民税のお得がもう少し増えることがあるよ。
+      </p>
+    </div>
+    <button class="next" data-go="check">✅ 払う前のチェックへ ›</button>
+  </section>
+
+  <!-- ③ チェック -->
+  <section class="panel" id="p-check">
+    <p class="progress"><span id="cnt">0</span> / <span id="tot">0</span> チェック済み（チェックはこの端末に保存されるよ）</p>
+    <div class="bar"><i id="barfill"></i></div>
+
+    <div class="card">
+      <h2><span class="num">1</span>年内に払うとお得な病院代</h2>
+      <label class="chk"><input type="checkbox" data-k="a1"><span class="t">年をまたぐ歯の治療代</span></label>
+      <label class="chk"><input type="checkbox" data-k="a2"><span class="t">入院費の精算</span></label>
+      <label class="chk"><input type="checkbox" data-k="a3"><span class="t">後回しにしている医療費の支払い</span></label>
+      <label class="chk"><input type="checkbox" data-k="a4"><span class="t">親の介護サービス費の引き落とし日を確認<small>12月分が1月引き落としなら来年の分</small></span></label>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>10万円に入れていいもの</h2>
+      <label class="chk"><input type="checkbox" data-k="b1"><span class="t">1月1日〜12月31日に払った分を合計した</span></label>
+      <label class="chk"><input type="checkbox" data-k="b2"><span class="t">治療のための薬、通院の電車・バス代も入れた<small>領収書やICカードの履歴を残しておく</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="b3"><span class="t">家計が同じ家族の分もまとめた</span></label>
+      <label class="chk"><input type="checkbox" data-k="b4"><span class="t">保険で戻った分（入院給付金・高額療養費など）を引いた</span></label>
+      <label class="chk"><input type="checkbox" data-k="b5"><span class="t">申告する人の所得が200万円未満なら「所得の5%」で見た</span></label>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span>年が明けたら</h2>
+      <label class="chk"><input type="checkbox" data-k="c1"><span class="t">領収書・医療費のお知らせ（医療費通知）をまとめて保管した</span></label>
+      <label class="chk"><input type="checkbox" data-k="c2"><span class="t">確定申告（還付申告）で申告する<small>医療費控除は年末調整ではできないよ</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c3"><span class="t">還付申告は1月から出せる・5年前の分までさかのぼれる</span></label>
+      <p style="margin-top:12px"><button class="reset" id="reset">チェックを全部外す</button></p>
+    </div>
+  </section>
+
+  <a class="back" data-goatcounter-click="医療費控除ガイド：お得ノートへ（下）" data-goatcounter-title="医療費控除ガイド：お得ノートへ（下）" href="https://nako-otoku-note.github.io/">📒 お得ノートにもどる ›</a>
+
+  <a class="follow" href="https://www.instagram.com/nako_moneylife50/" target="_blank" rel="noopener">
+    「知らなくて損した…」を減らしたい人は<br><b>@nako_moneylife50</b> をフォローしてね ›</a>
+
+  <footer>
+    作成：なこ／医療費控除かんたんガイド 2026年分<br>
+    2026年12月時点の制度情報をもとに作成しています。<br>
+    出典：国税庁タックスアンサー
+    <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm" target="_blank" rel="noopener">No.1120 医療費を支払ったとき（医療費控除）</a>／
+    <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm" target="_blank" rel="noopener">No.1122 医療費控除の対象となる医療費</a>／
+    <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2030.htm" target="_blank" rel="noopener">No.2030 還付申告</a>／
+    <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm" target="_blank" rel="noopener">No.1410 給与所得控除</a>／
+    <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm" target="_blank" rel="noopener">No.1199 基礎控除</a><br>
+    戻る金額は所得や家庭の状況によって変わります。私は税理士ではないため、個別ケースの判断はお答えできません。詳しくは国税庁のホームページや税務署で確認してね。
+  </footer>
+</div>
+
+<nav><div class="in2">
+  <button class="on" data-go="point"><span class="ic">📌</span>ポイント</button>
+  <button data-go="calc"><span class="ic">🧮</span>計算</button>
+  <button data-go="check"><span class="ic">✅</span>チェック</button>
+</div></nav>
+
+<script>
+(function(){
+  /* タブ */
+  var panels={point:'p-point',calc:'p-calc',check:'p-check'};
+  function go(name){
+    Object.keys(panels).forEach(function(k){document.getElementById(panels[k]).classList.toggle('on',k===name);});
+    document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===name);});
+    window.scrollTo({top:0,behavior:'smooth'});
+    try{history.replaceState(null,'','#'+name);}catch(e){}
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
+  var h=location.hash.replace('#','');
+  if(panels[h]) go(h);
+
+  /* 計算 */
+  var yen=function(n){return Math.round(n).toLocaleString('ja-JP')+'円';};
+  function v(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)||x<0?0:x*10000;}
+  // 2026年分（令和8年分）給与所得：国税庁No.1410の表（660万円未満は別表第五のため数千円の誤差あり）
+  function kyuyoShotoku(s){
+    if(s<741000) return 0;
+    if(s<2191000) return s-740000;
+    if(s<2193000) return 1451000; if(s<2196000) return 1453000; if(s<2200000) return 1456000;
+    if(s<=3600000) return s-(s*0.3+80000);
+    if(s<=6600000) return s-(s*0.2+440000);
+    if(s<=8500000) return s-(s*0.1+1100000);
+    return s-1950000;
+  }
+  // 2026年分（令和8年分）基礎控除（所得税）：国税庁No.1199
+  function kiso(g){
+    if(g<=4890000) return 1040000; if(g<=6550000) return 670000; if(g<=23500000) return 620000; if(g<=24000000) return 480000;
+    if(g<=24500000) return 320000; if(g<=25000000) return 160000; return 0;
+  }
+  // 所得税（速算表）×1.021
+  function itax(t){
+    t=Math.floor(Math.max(0,t)/1000)*1000;
+    var b=[[1950000,.05,0],[3300000,.10,97500],[6950000,.20,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.40,2796000],[Infinity,.45,4796000]];
+    for(var i=0;i<b.length;i++){ if(t<=b[i][0]) return Math.max(0,(t*b[i][1]-b[i][2]))*1.021; }
+  }
+  function calcCase(inc,med,rateSel){
+    var g=kyuyoShotoku(inc);
+    var line=Math.min(100000,g*0.05);
+    var ded=Math.min(2000000,Math.max(0,med-line));
+    var shaho=inc*0.15;
+    var taxable=g-shaho-kiso(g);
+    var it;
+    if(rateSel==='auto'){ it=itax(taxable)-itax(taxable-ded); }
+    else{ it=Math.min(Math.max(0,taxable),ded)*parseFloat(rateSel)*1.021; }
+    // 住民税（令和9年度分＝2026年の所得）：給与所得控除の最低保障額は所得税と同じ74万円（令和8年度税制改正大綱：69万円＋令和9・10年度分の5万円）、基礎控除は43万円のまま
+    var rg=g;
+    var rTaxable=rg-shaho-430000;
+    var rt=Math.min(Math.max(0,rTaxable),ded)*0.10;
+    return {g:g,line:line,ded:ded,it:it,rt:rt,total:it+rt,taxable:taxable,rTaxable:rTaxable};
+  }
+  function rateLabel(t){
+    if(t<=0) return '0%（所得税がかからない目安）';
+    if(t<=1950000) return '5%'; if(t<=3300000) return '10%'; if(t<=6950000) return '20%';
+    if(t<=9000000) return '23%'; return '33%以上';
+  }
+  function render(){
+    var inc=v('inc'),paid=v('paid'),dec=v('dec'),ins=v('ins'),rs=document.getElementById('rate').value;
+    var out=document.getElementById('result');
+    if(!inc||(!paid&&!dec)){out.innerHTML='<p class="note">数字を入れると、ここに結果が出るよ。</p>';return;}
+    var A=calcCase(inc,Math.max(0,paid+dec-ins),rs);   // 年内に払う
+    var B=calcCase(inc,Math.max(0,paid-ins),rs);       // 年明けに払う
+    var nextLine=Math.min(100000,A.g*0.05);
+    var html='';
+    html+='<div class="row"><span>申告する人の所得（目安）</span><b>'+yen(A.g)+'</b></div>';
+    html+='<div class="row"><span>足切りライン<br><small class="note">'+(A.g<2000000?'所得200万円未満なので「所得の5%」':'所得200万円以上なので「10万円」')+'</small></span><b>'+yen(A.line)+'</b></div>';
+    html+='<div class="row"><span>所得税率（'+(rs==='auto'?'自動の目安':'手動')+'）</span><b>'+(rs==='auto'?rateLabel(A.taxable):(parseFloat(rs)*100)+'%')+'</b></div>';
+    if(A.ded<=0){
+      html+='<div class="msg ng">今年の医療費は、足切りライン（'+yen(A.line)+'）をこえていないよ。今年は医療費控除が使えない目安。<br>来年に大きな治療の予定があるなら、来年の分にまとめるのもアリだよ。</div>';
+      out.innerHTML=html;return;
+    }
+    html+='<div class="hero"><div class="t">'+(dec>0?'12月の分も年内に払うと':'今年の医療費控除で')+'</div><div class="v">約'+yen(A.total)+'</div><div class="s">お得の目安（控除額 '+yen(A.ded)+'）</div></div>';
+    html+='<div class="row"><span>所得税の還付</span><b>約'+yen(A.it)+'</b></div>';
+    html+='<div class="row"><span>翌年の住民税が安くなる分</span><b>約'+yen(A.rt)+'</b></div>';
+    if(dec>0&&A.total>=1){
+      var diff=A.total-B.total;
+      html+='<div class="row"><span>12月の分を年明けに払うと（今年の分）</span><b>約'+yen(B.total)+'</b></div>';
+      html+='<div class="msg ok">年内に払うと、年明けより<b>約'+yen(diff)+'</b>お得の目安だよ。<br><span class="note">年明けに払った'+yen(dec)+'は来年の分になるけど、来年の合計が'+yen(nextLine)+'をこえないと0円。</span></div>';
+    }
+    if(A.it<1){
+      html+='<div class="msg info">この年収だと所得税がかからない目安なので、還付はほとんどないよ。家計が同じ家族の中で、<b>所得の多い人（夫など）が払ってまとめて申告</b>すると戻る可能性があるよ。その人の年収で計算し直してみてね。</div>';
+    }
+    html+='<p class="note" style="margin-top:10px">※住宅ローン控除を受けている人は、戻る金額がこれより少なくなることがあるよ。給与以外の収入（年金など）がある人も、目安とズレるよ。</p>';
+    out.innerHTML=html;
+  }
+  /* 計数（GoatCounter）：計算を使った・チェックを開いた を1回ずつ数える */
+  var counted={};
+  function gc(key,title){
+    if(counted[key]) return; counted[key]=1;
+    try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:key,title:title,event:true}); }catch(e){}
+  }
+  ['inc','paid','dec','ins','rate'].forEach(function(id){
+    var el=document.getElementById(id); el.addEventListener('input',render); el.addEventListener('change',render);
+    el.addEventListener('change',function(){gc('医療費控除ガイド：計算した','医療費控除ガイド：計算した');});
+  });
+  document.querySelectorAll('[data-go="check"]').forEach(function(b){b.addEventListener('click',function(){gc('医療費控除ガイド：チェックを開いた','医療費控除ガイド：チェックを開いた');});});
+
+  /* チェック（localStorage） */
+  var KEY='nako-iryohi-check-2026';
+  var saved={}; try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+  var boxes=document.querySelectorAll('.chk input');
+  function upd(){
+    var n=0; boxes.forEach(function(b){if(b.checked)n++;});
+    document.getElementById('cnt').textContent=n; document.getElementById('tot').textContent=boxes.length;
+    document.getElementById('barfill').style.width=(n/boxes.length*100)+'%';
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.dataset.k];
+    b.addEventListener('change',function(){saved[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} upd();});
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=false;}); saved={}; try{localStorage.removeItem(KEY);}catch(e){} upd();
+  });
+  upd();
+})();
+</script>
+<!-- 計数（GoatCounter・お得ノートと同じ）：ページを開いた人数・計算した・チェックを開いた・お得ノートへ戻った -->
+<script data-goatcounter="https://nako-otoku.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
