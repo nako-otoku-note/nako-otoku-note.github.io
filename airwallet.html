@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>エアウォレットの始め方ガイド｜なこのお得ノート</title>
+<meta name="description" content="手数料0円でお金を移せるエアウォレット。招待コードの使い方、登録の5ステップ、使うとお得なキャンペーンをまとめたよ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#efe6c9; --surface:#fbf8ee; --ink:#26312a; --ink-soft:#5c6459;
+    --line:#d8cba0; --green:#2f5d46; --green-soft:#e3ecdf; --accent:#b23c30;
+    --accent-soft:#f6e3df; --gold:#a4802c; --gold-soft:#f4ead0;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+    font-size:16px;line-height:1.8;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+  header{padding:28px 0 8px}
+  .badge{display:inline-block;background:var(--green);color:#fff;font-size:12px;font-weight:700;
+    padding:3px 10px;border-radius:4px;letter-spacing:.04em}
+  h1{font-family:"Shippori Mincho",serif;font-size:27px;line-height:1.45;margin:12px 0 8px;font-weight:800}
+  h1 .mark{background:linear-gradient(transparent 62%,#f2cf7a 62%)}
+  .lead{font-size:14.5px;color:var(--ink-soft);margin:0 0 14px}
+  .by{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-soft);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:18px}
+  .by b{color:var(--ink)} .by a{margin-left:auto;color:var(--green);font-weight:700;text-decoration:none}
+  .panel{display:none} .panel.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:0 0 16px}
+  .card h2{font-size:18px;line-height:1.5;margin:0 0 10px;display:flex;gap:10px;align-items:flex-start}
+  .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;
+    font-size:14px;display:grid;place-items:center;margin-top:1px}
+  .card p{margin:0 0 10px} .card p:last-child{margin-bottom:0}
+  .big{font-size:19px;font-weight:900}
+  .ng{color:var(--ink-soft);text-decoration:line-through}
+  .em{color:var(--accent);font-weight:900}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .vs div{border-radius:10px;padding:10px;text-align:center;font-size:13.5px;line-height:1.6}
+  .vs .good{background:var(--green-soft);border:2px solid var(--green)}
+  .vs .bad{background:#f1eee4;border:1px solid var(--line)}
+  .vs strong{display:block;font-size:22px;margin-top:4px}
+  .vs .good strong{color:var(--green)}
+  .note{font-size:12.5px;color:var(--ink-soft)}
+  .todo{background:var(--green-soft);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:10px}
+  .todo b{color:var(--green)}
+  .warn{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-top:10px;font-size:14.5px}
+  .warn b{color:var(--accent)}
+  .tip{background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:14.5px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  th{font-weight:700;color:var(--ink-soft);font-size:12.5px}
+  td.r{text-align:right;white-space:nowrap;font-weight:700}
+  td.k{white-space:nowrap}
+  /* 計算 */
+  label.f{display:block;font-weight:700;font-size:14.5px;margin:14px 0 4px}
+  label.f small{display:block;font-weight:400;color:var(--ink-soft);font-size:12.5px;line-height:1.5}
+  .in{display:flex;align-items:center;gap:6px}
+  .in input,.in select{flex:1;font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+  .in input:focus,.in select:focus{outline:none;border-color:var(--green)}
+  .in span{font-weight:700}
+  .result{margin-top:18px;border-top:2px dashed var(--line);padding-top:16px}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14.5px;border-bottom:1px solid #ece4cb}
+  .row b{white-space:nowrap}
+  .hero{background:var(--green);color:#fff;border-radius:12px;padding:14px;text-align:center;margin:12px 0}
+  .hero .t{font-size:13px;opacity:.9} .hero .v{font-size:30px;font-weight:900;line-height:1.3}
+  .hero .s{font-size:13px}
+  .msg{border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:10px}
+  .msg.ok{background:var(--green-soft)} .msg.ng{background:var(--accent-soft)} .msg.info{background:var(--gold-soft)}
+  /* チェック */
+  .progress{font-size:13px;color:var(--ink-soft);margin:0 0 6px}
+  .bar{height:8px;background:#e5dcc0;border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+  .chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #ece4cb;cursor:pointer}
+  .chk:last-child{border-bottom:0}
+  .chk input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--line);
+    border-radius:6px;background:#fff;margin:2px 0 0;display:grid;place-items:center;cursor:pointer}
+  .chk input:checked{background:var(--green);border-color:var(--green)}
+  .chk input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .chk .t{font-size:15px;line-height:1.6}
+  .chk .t small{display:block;color:var(--ink-soft);font-size:12.5px}
+  .chk input:checked + .t{color:var(--ink-soft)}
+  .reset{font:inherit;font-size:13px;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:var(--ink-soft)}
+  .next{display:block;width:100%;font:inherit;font-weight:700;font-size:15px;background:var(--surface);
+    border:1.5px solid var(--green);color:var(--green);border-radius:12px;padding:12px;margin:4px 0 20px;cursor:pointer}
+  /* フッター */
+  footer{font-size:12.5px;color:var(--ink-soft);line-height:1.7;padding:8px 0 24px}
+  footer a{color:var(--green)}
+  .back-top{display:inline-flex;align-items:center;gap:4px;margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--green);text-decoration:none}
+  .back{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:14px;border-radius:12px;
+    background:var(--green);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+  .follow{display:block;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:14px;margin:0 0 18px;color:var(--ink);text-decoration:none;font-size:14px}
+  .follow b{color:var(--green)}
+  /* 下タブ */
+  nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:10;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  nav .in2{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  nav button{font:inherit;border:0;background:none;border-radius:10px;padding:6px 0;color:var(--ink-soft);
+    font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.3}
+  nav button .ic{display:block;font-size:20px;margin-bottom:2px}
+  nav button.on{background:var(--green);color:#fff}
+  /* エアウォレット用 */
+  .inv-off{display:none} .inv-ended .inv-on{display:none} .inv-ended .inv-off{display:block}
+  .pr{display:inline-block;font-size:11px;font-weight:700;color:var(--ink-soft);border:1px solid var(--ink-soft);border-radius:4px;padding:1px 7px}
+  .talk{display:flex;gap:14px;align-items:center;margin:0 0 18px}
+  .talk img{flex:none;border-radius:50%;border:2px solid #fff;background:#fff}
+  .talk p{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.7}
+  .talk p::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--surface);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+  .code{background:var(--gold-soft);border:2px dashed var(--gold);border-radius:12px;padding:12px;text-align:center;margin:0 0 14px}
+  .code small{display:block;font-size:12.5px;color:var(--ink-soft)}
+  .code .c{display:block;font-size:28px;line-height:1.4;letter-spacing:.08em;-webkit-user-select:all;user-select:all}
+  .copy{font:inherit;font-size:15px;font-weight:700;background:var(--green);color:#fff;border:0;border-radius:99px;padding:9px 26px;margin-top:6px;cursor:pointer}
+  .ok{list-style:none;margin:0;padding:0} .ok li{position:relative;padding:3px 0 5px 28px;font-size:15px;line-height:1.65}
+  .ok li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:900}
+  .st{list-style:none;counter-reset:s;margin:0;padding:0}
+  .st>li{counter-increment:s;position:relative;padding:0 0 18px 40px;font-size:14.5px;line-height:1.7}
+  .st>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--green-soft);color:var(--green);font-weight:900;display:grid;place-items:center}
+  .st>li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:4px;border-left:2px solid var(--green-soft)}
+  .st>li>b{display:block;font-size:16px} .st .code{margin:10px 0 8px}
+  .dl,.go{display:block;text-align:center;font-weight:700;font-size:15px;text-decoration:none;border-radius:12px;padding:11px;margin-top:8px}
+  .dl{background:var(--green);color:#fff} .go{border:1.5px solid var(--green);color:var(--green)}
+  .phone{max-width:210px;margin:8px 0;border:2px solid var(--ink-soft);border-bottom:0;border-radius:18px 18px 0 0;background:#fff;padding:10px 12px 14px;text-align:center}
+  .phone small{display:block;font-size:12px;margin-bottom:8px}
+  .phone span{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--accent);border-radius:6px;padding:4px 8px;font-size:11px;color:var(--ink-soft)}
+  .phone b{font-size:15px;color:var(--ink)}
+  .cp .up{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center} .cp .up b{background:linear-gradient(transparent 60%,#f2cf7a 60%);font-size:18px}
+  .cp .up span{font-size:13px;font-weight:700;color:var(--accent)}
+  .cp.fin{opacity:.5} .cp.fin .go,.cp.fin .warn{display:none} .cp.fin .up span::after{content:"（終了）"}
+  .shop{display:inline-block;margin-top:4px;color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back-top" data-goatcounter-click="エアウォレットガイド：お得ノートへ（上）" href="https://nako-otoku-note.github.io/">‹ お得ノートにもどる</a><br>
+    <span class="badge">2026年12月時点</span> <span class="pr">PR</span>
+    <h1 class="inv-on">エアウォレットの始め方<br><span class="mark">招待コードで1,000円</span></h1>
+    <h1 class="inv-off">エアウォレットの始め方<br><span class="mark">手数料0円でお金を移す</span></h1>
+    <div class="talk"><img src="data:image/jpeg;base64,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" alt="なこ" width="54" height="54"><p>銀行にお金を移すのも、家族に送るのも手数料0円。<br>私もふだんから使ってるよ</p></div>
+  </header>
+
+  <!-- ① はじめに -->
+  <section class="panel on" id="p-point">
+    <!-- 招待1,000円：1/18 23:59をすぎると自動で「終了」に変わる -->
+    <div class="card inv-on">
+      <h2><span class="num">1</span>1/18（月）までに登録で1,000円</h2>
+      <div class="code"><small>なこの招待コード（PR）</small><b class="c">rgecgh9</b><button type="button" class="copy" data-gc="エアウォレットガイド：招待コード（上）">コピーする</button></div>
+      <p><b>もらえる条件</b></p>
+      <ul class="ok">
+        <li>エアウォレットをはじめて使う</li>
+        <li>招待コードを入れる</li>
+        <li>銀行口座とリクルートIDをつなぐ</li>
+        <li><b>1/18 23:59までに本人確認が終わる</b></li>
+      </ul>
+      <div class="warn"><b>⚠ 申し込みは早めに</b><br>本人確認の審査に1週間くらいかかることがあるよ。1/10ごろまでに申し込んでおくと安心。</div>
+      <p class="note" style="margin-top:10px">※もらえるのは2027年2月下旬ごろの予定。手数料0円で銀行に出せる残高（COIN+残高）で入るよ。<br>※1人1回まで。12/22より前に本人確認が終わっている人、三菱UFJ銀行の「スマート口座開設アプリ」から作った人は対象外。</p>
+    </div>
+    <div class="card inv-off">
+      <h2><span class="num">1</span>招待の1,000円は終わったよ</h2>
+      <p>1/18までのキャンペーンは終了。いまの特典は、アプリか公式ページで確認してね。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>エアウォレットでできること</h2>
+      <table>
+        <tr><th>できること</th><th style="text-align:right">手数料</th></tr>
+        <tr><td>銀行からアプリに入れる</td><td class="r em">0円</td></tr>
+        <tr><td>アプリから銀行に戻す</td><td class="r em">0円</td></tr>
+        <tr><td>家族や友だちに送る</td><td class="r em">0円</td></tr>
+        <tr><td>お店で払う</td><td class="r em">0円</td></tr>
+      </table>
+      <div class="todo"><b>こんなときに便利</b><br>給料の口座から、引き落としの口座へ。ATMに行かなくても、スマホで移せるよ。</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span>お店での払い方は2つ</h2>
+      <p><b>① QRコード・バーコード払い</b><br>COIN+のマークがあるお店で使えるよ。私は無印良品やローソンでよく使ってる。レジでは<b>「コインプラスで」</b>か<b>「QR決済で」</b>と伝えてね。</p>
+      <div class="todo"><b>使えるお店の例</b><br>ローソン・ナチュラルローソン・ローソンストア100・ミニストップ・無印良品・ダイコクドラッグ・オオゼキ・ビバホーム・牛繁・金子眼鏡店<br><a class="shop" data-goatcounter-click="エアウォレットガイド：お店を探す" href="https://coinplus.jp/storesearch/" target="_blank" rel="noopener">使えるお店を探す（公式）›</a></div>
+      <p style="margin-top:16px"><b>② Visaカード払い</b><br>Visaが使えるところで払えるよ。カードはアプリから作れて、2種類あるの。</p>
+      <table>
+        <tr><td class="k"><b>バーチャルカード</b></td><td>ネットの買い物用</td></tr>
+        <tr><td class="k"><b>リアルカード</b></td><td>お店でもネットでも使える。タッチ決済もOK（発行手数料900円）</td></tr>
+      </table>
+      <p class="note">※同じチェーンでも、QRコード払いが使えないお店があるよ。</p>
+    </div>
+    <button class="next" data-go="start">📝 登録のやり方を見る ›</button>
+  </section>
+
+  <!-- ② 登録 -->
+  <section class="panel" id="p-start">
+    <div class="card">
+      <h2><span class="num">1</span>用意するもの</h2>
+      <ul class="ok">
+        <li>SMSが受け取れるスマホ</li>
+        <li>キャッシュカードか通帳</li>
+        <li>運転免許証かマイナンバーカード</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>登録は5ステップ</h2>
+      <ol class="st">
+        <li><b>アプリをダウンロード</b>
+          <a class="dl" data-goatcounter-click="エアウォレットガイド：アプリDL" href="https://coinplus.go.link/jH372" target="_blank" rel="noopener">アプリをダウンロード ›</a></li>
+        <li><b>アカウントを作る</b>「アカウントの新規作成」から、携帯番号→SMSの認証コード→パスワード→カナ氏名→4桁の暗証番号の順に入れる。最後に、指紋や顔での認証（生体認証）を使うか選んだら完了</li>
+        <li><b>招待コードを入れる</b>
+          <div class="phone" aria-hidden="true"><small>招待コード入力</small><span>招待コード<b>rgecgh9</b></span></div>
+          「友だち招待コードを適用しました」と出たらOK
+          <div class="code"><small>なこの招待コード（PR）</small><b class="c">rgecgh9</b><button type="button" class="copy" data-gc="エアウォレットガイド：招待コード（登録）">コピーする</button></div>
+          <span class="note">入れ忘れたら「設定・アカウント」→「招待コード入力」から。<span class="inv-on">1/18までなら間に合うよ。</span></span></li>
+        <li><b>銀行口座とリクルートIDをつなぐ</b>「口座登録と本人確認へ進む」を押して、案内どおりに進める</li>
+        <li><b>本人確認をする</b>「本人確認へ進む」から、書類と顔を撮影する。あとは審査を待つだけ</li>
+      </ol>
+      <div class="tip"><b>リクルートIDは、あとからでもつなげるよ</b><br>「設定・アカウント」→「各種ID連携」から。<span class="inv-on">1,000円をもらうには、1/18までにつないでおいてね。</span></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span>気をつけること</h2>
+      <ul class="ok">
+        <li>知らない人には送らない。自分で送ったお金は、補償の対象外だよ</li>
+        <li>アカウントは1人1つまで。家族は、それぞれのスマホで登録してね</li>
+        <li>アプリに入れておける残高は30万円まで</li>
+      </ul>
+    </div>
+    <button class="next" data-go="more">✨ 使うとお得なキャンペーンを見る ›</button>
+  </section>
+
+  <!-- ③ 還元：data-end をすぎると自動で「終了」に変わる -->
+  <section class="panel" id="p-more">
+    <div class="warn" style="margin:0 0 16px"><b>⚠ どれもエントリーが必要</b><br>リクルートIDとの連携も忘れずにね。</div>
+
+    <div class="card cp" data-end="2027-01-05">
+      <h2>🏪 QRコード払いで15％</h2>
+      <p class="up"><b>上限500円</b><span>1/5（火）まで</span></p>
+      <p>期間中の合計でOK。3,334円分の買い物で、上限の500円に届くよ。前から使っている人も対象。</p>
+      <p class="note">※もらえるのは2027年2月上旬ごろ。Visaカード払いと一部のお店は対象外。</p>
+      <a class="go" data-goatcounter-click="エアウォレットガイド：公式QR15%" href="https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_value/" target="_blank" rel="noopener">エントリーする（公式）›</a>
+    </div>
+
+    <div class="card cp" data-end="2027-01-05">
+      <h2>🎯 Visaカード払いで4回に1回当たる</h2>
+      <p class="up"><b>上限3万円</b><span>1/5（火）まで</span></p>
+      <p>100円以上払うたびに抽選。1等は全額（0.1％）、2等は4％（24.9％）が戻るよ。</p>
+      <p class="note">※もらえるのは2027年2月中旬ごろ。</p>
+      <a class="go" data-goatcounter-click="エアウォレットガイド：公式Visa抽選" href="https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_visa_lottery/aa22/" target="_blank" rel="noopener">エントリーする（公式）›</a>
+    </div>
+
+    <div class="card cp" data-end="2027-03-31">
+      <h2>💳 Visaカード払いがはじめてなら20％</h2>
+      <p class="up"><b>上限1,000円</b><span>3/31（水）まで</span></p>
+      <p>合計5,000円分の買い物で、上限の1,000円に届くよ。バーチャルカードとリアルカード、どちらで払ってもOK（合算されるよ）。</p>
+      <p class="note">※11/3より前にエアウォレットのVisaカードで払ったことがある人は対象外。本人確認も必要。<br>※もらえるのは、12/31までの分が2027年2月上旬、1/1からの分が5月上旬。</p>
+      <a class="go" data-goatcounter-click="エアウォレットガイド：公式Visa20%" href="https://point.recruit.co.jp/recruitid/doc/campaign/aw/202611_visa_prepaid/" target="_blank" rel="noopener">エントリーする（公式）›</a>
+    </div>
+
+    <div class="card cp" data-end="2027-01-18">
+      <h2>🔰 はじめての人に2,000ポイント</h2>
+      <p class="up"><b>Pontaポイント</b><span>1/18（月）まで</span></p>
+      <p>本人確認を終わらせて、合計15,000円以上チャージするともらえるよ。リクルートIDとPontaをつなぐのも忘れずに。チャージしたお金は、0円で銀行に戻せるよ。</p>
+      <div class="warn"><b>⚠ 招待の1,000円と両方もらえるとは限らないよ</b><br>公式には「基本的には同時に参加できる」とある一方で、規約には「エントリーすると、本人確認が条件の別の企画は対象外」とも書いてあるの。エントリーの前に公式の規約を確認してね。</div>
+      <p class="note" style="margin-top:10px">※もらえるのは2027年2月下旬ごろ。</p>
+      <a class="go" data-goatcounter-click="エアウォレットガイド：公式2000ポイント" href="https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_charge/NfHc2d/" target="_blank" rel="noopener">条件を確認する（公式）›</a>
+    </div>
+
+    <!-- 三菱UFJ：2026-12-25時点で公式がエントリー受付を一時停止中。再開したら文を直す -->
+    <div class="card cp" data-end="2027-03-31">
+      <h2>🏦 三菱UFJ銀行から初回チャージで最大5,000円</h2>
+      <p class="up"><b>いまは受付停止中</b><span>3/31（水）まで</span></p>
+      <p>三菱UFJ銀行からのはじめてのチャージが3万円以上だともらえる企画。<b>いまはエントリーの受付が止まっている</b>から、再開を公式で確認してね（12/25時点）。</p>
+      <p>ほかの銀行からチャージしたことがある人も、三菱UFJ銀行からがはじめてなら対象だよ。</p>
+      <p class="note">※この企画にエントリーすると、上の2,000ポイントは対象外になるよ。</p>
+      <a class="go" data-goatcounter-click="エアウォレットガイド：公式三菱UFJ" href="https://www.bk.mufg.jp/tsukau/lp/coin_202606_2/index.html" target="_blank" rel="noopener">受付の状況を見る（公式）›</a>
+    </div>
+
+    <p class="note">※ギフト券の購入、ほかのサービスへのチャージ、サブスクなど、対象にならない支払いがあるよ。</p>
+  </section>
+
+  <a class="back" data-goatcounter-click="エアウォレットガイド：お得ノートへ（下）" href="https://nako-otoku-note.github.io/">📒 お得ノートにもどる ›</a>
+  <a class="follow" href="https://www.instagram.com/nako_moneylife50/" target="_blank" rel="noopener">わからないことは、気軽にDMしてね<br><b>@nako_moneylife50</b> をフォローしてね ›</a>
+
+  <footer>
+    作成：なこ／2026年12月25日時点の公式情報をもとに作成しています。<br>
+    このページには招待コード（PR）が入っています。招待した側にも、抽選で特典が当たることがあります。<br>
+    出典：リクルート <a href="https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_invitation/U7hf1/" target="_blank" rel="noopener">友だち招待プログラム</a> ほか、各キャンペーンの公式ページ<br>
+    キャンペーンは予告なく変わったり、終わったりすることがあります。登録やエントリーの前に公式ページを確認してね。
+  </footer>
+</div>
+
+<nav><div class="in2">
+  <button class="on" data-go="point"><span class="ic">🎁</span>はじめに</button>
+  <button data-go="start"><span class="ic">📝</span>登録</button>
+  <button data-go="more"><span class="ic">✨</span>還元</button>
+</div></nav>
+
+<script>
+(function(){
+  var now=Date.now();
+  function over(d){return now>Date.parse(d+'T23:59:59+09:00');}
+  if(over('2027-01-18')) document.body.classList.add('inv-ended');
+  document.querySelectorAll('.cp').forEach(function(c){if(over(c.dataset.end)) c.classList.add('fin');});
+
+  var panels={point:'p-point',start:'p-start',more:'p-more'};
+  function gc(key){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:key,title:key,event:true});}catch(e){}}
+  function go(name){
+    Object.keys(panels).forEach(function(k){document.getElementById(panels[k]).classList.toggle('on',k===name);});
+    document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===name);});
+    window.scrollTo(0,0);
+    try{history.replaceState(null,'','#'+name);}catch(e){}
+  }
+  var counted={};
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){
+    var n=b.dataset.go; go(n);
+    if(n!=='point'&&!counted[n]){counted[n]=1;gc('エアウォレットガイド：'+(n==='start'?'登録':'還元')+'を開いた');}
+  });});
+  var h=location.hash.slice(1); if(panels[h]) go(h);
+
+  document.querySelectorAll('.copy').forEach(function(b){
+    var c=b.parentNode.querySelector('.c');
+    function done(){b.textContent='コピーしたよ ✓';setTimeout(function(){b.textContent='コピーする';},2000);}
+    function manual(){
+      var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);
+      var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+      if(ok)done();else b.textContent='コードを長押ししてね';
+    }
+    b.addEventListener('click',function(){
+      gc(b.dataset.gc);
+      if(!navigator.clipboard) return manual();
+      navigator.clipboard.writeText(c.textContent.trim()).then(done,manual);
+    });
+  });
+})();
+</script>
+<!-- 計数（GoatCounter・お得ノートと同じ） -->
+<script data-goatcounter="https://nako-otoku.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
